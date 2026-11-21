@@ -1,6 +1,6 @@
 # Applied Anthropology Knowledgebase
 
-What if you could query a curated library on human nature, cultural evolution, and ethics in seconds? **DrAA** (Doctor of Applied Anthropology) is an AI expert built on 277,515 document segments drawn from 16,444 source works by leading thinkers including David Graeber, Robert Sapolsky, Christopher Boehm, Stephen Batchelor, and Richard Wrangham. It provides evidence-based insights into secular dharma, evolutionary anthropology, and the science of human behavior.
+What if you could query a curated library on human nature, cultural evolution, and ethics in seconds? **DrAA** (Doctor of Applied Anthropology) is an AI expert built on 278,285 document segments drawn from 16,456 source works by leading thinkers including David Graeber, Robert Sapolsky, Christopher Boehm, Stephen Batchelor, and Richard Wrangham. It provides evidence-based insights into secular dharma, evolutionary anthropology, and the science of human behavior.
 
 ▲ **This repository does not contain the corpus, and the corpus is not distributed.** What is published here is the configuration, tooling, and documentation. The underlying data — the source text, the SQLite database, and the FAISS and BM25 indexes — includes copyrighted material and is not publicly available in any form. Access is granted to approved researchers through the yatti-api interface only. See [Corpus Availability and Rights](#corpus-availability-and-rights).
 
@@ -213,20 +213,20 @@ yatti-api query appliedanthropology "dharma" --context-only
 
 ### Scale and Storage
 
-Figures verified against the live database on 2026-11-19.
+Figures verified against the live database on 2026-11-22, after a full fresh rebuild.
 
 | Measure | Value |
 |---------|-------|
-| Document segments | 277,515 |
-| Source works | 16,444 |
-| Embedded segments | 277,515 (100%) |
-| FAISS vectors | 268,421 (266,714 distinct texts; 10,801 rows duplicate another row's text, plus 1,707 surplus vectors, nearly all orphans from deleted or re-imported rows) |
-| BM25-indexed segments | 277,407 |
+| Document segments | 278,285 |
+| Source works | 16,456 |
+| Embedded segments | 278,285 (100%) |
+| FAISS vectors | 267,476 (one per distinct text; the other 10,809 rows duplicate another row's text and share its vector) |
+| BM25-indexed segments | 278,177 |
 | SQLite database | 1.7GB apparent |
-| FAISS index | 1056MB apparent |
-| BM25 index | 292MB apparent |
+| FAISS index | 1052MB apparent |
+| BM25 index | 293MB apparent |
 
-▲ Apparent sizes. The pool is ZFS with compression enabled, so `du` without `--apparent-size` reports considerably less (roughly 541MB and 731MB for the database and index respectively).
+▲ Apparent sizes. The pool is ZFS with compression enabled, so `du` without `--apparent-size` reports considerably less (roughly 543MB and 732MB for the database and index respectively).
 
 ◉ The 108 segments missing from the BM25 index are degenerate chunks that tokenise to nothing — stopword runs, bare list numerals, OCR residue, and non-Latin-script fragments. Their exclusion is by design, not a gap. (The former pandoc `:::` div-fence junk was purged from the corpus entirely.)
 
