@@ -1,7 +1,7 @@
 {
   "model": "bge-m3",
   "dimensions": 1024,
-  "total_vectors": 267747,
+  "total_vectors": 267805,
   "index_type": "IndexIDMap",
   "verified": "2026-11-23"
 }
