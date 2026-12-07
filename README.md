@@ -1,6 +1,6 @@
 # Applied Anthropology Knowledgebase
 
-What if you could query a curated library on human nature, cultural evolution, and ethics in seconds? **DrAA** (Doctor of Applied Anthropology) is an AI expert built on 279,208 document segments drawn from 16,463 source works by leading thinkers including David Graeber, Robert Sapolsky, Christopher Boehm, Stephen Batchelor, and Richard Wrangham. It provides evidence-based insights into secular dharma, evolutionary anthropology, and the science of human behavior.
+What if you could query a curated library on human nature, cultural evolution, and ethics in seconds? **DrAA** (Doctor of Applied Anthropology) is an AI expert built on 279,216 document segments drawn from 16,464 source works by leading thinkers including David Graeber, Robert Sapolsky, Christopher Boehm, Stephen Batchelor, and Richard Wrangham. It provides evidence-based insights into secular dharma, evolutionary anthropology, and the science of human behavior.
 
 ▲ **This repository does not contain the corpus, and the corpus is not distributed.** What is published here is the configuration, tooling, and documentation. The underlying data — the source text, the SQLite database, and the FAISS and BM25 indexes — includes copyrighted material and is not publicly available in any form. Access is granted to approved researchers through the yatti-api interface only. See [Corpus Availability and Rights](#corpus-availability-and-rights).
 
@@ -213,15 +213,15 @@ yatti-api query appliedanthropology "dharma" --context-only
 
 ### Scale and Storage
 
-Figures verified against the live database on 2026-12-05.
+Figures verified against the live database on 2026-12-08.
 
 | Measure | Value |
 |---------|-------|
-| Document segments | 279,208 |
-| Source works | 16,463 |
-| Embedded segments | 279,208 (100%) |
-| FAISS vectors | 268,629 (268,216 distinct texts; 10,992 rows duplicate another row's text and share its vector, plus 413 surplus vectors from re-imported rows) |
-| BM25-indexed segments | 279,100 |
+| Document segments | 279,216 |
+| Source works | 16,464 |
+| Embedded segments | 279,216 (100%) |
+| FAISS vectors | 268,637 (268,224 distinct texts; 10,992 rows duplicate another row's text and share its vector, plus 413 surplus vectors from re-imported rows) |
+| BM25-indexed segments | 279,108 |
 | SQLite database | 1.7GB apparent |
 | FAISS index | 1056MB apparent |
 | BM25 index | 293MB apparent |
