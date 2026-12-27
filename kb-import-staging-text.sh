@@ -191,7 +191,7 @@ cleanup_staging() {
 create_symlinks() {
   cd -- "$STAGING_TEXT" || die 3 "Directory ${STAGING_TEXT@Q} not found"
   ln -fs -- "$VECTORDBS"/prosocial.world/staging.text/ prosocial.world
-  ln -fs -- "$VECTORDBS"/wayang.net/staging.text/mdfiles/ wayang.net
+  ln -fs -- "$VECTORDBS"/wayang.net/staging.text/ wayang.net
   ln -fs -- "$VECTORDBS"/appliedanthropology/docs/ docs_research
   ln -fs -- "$VECTORDBS"/appliedanthropology/README.md .
 }
